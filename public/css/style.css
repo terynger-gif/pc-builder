@@ -1,0 +1,380 @@
+/* styly pro cely web */
+
+/* 1. barvy */
+
+:root {
+    --bg: #ffffff;
+    --surface-2: #f4f4f2;
+    --line: #e3e3df;
+    --text: #141414;
+    --text-muted: #6e6e6a;
+    --button-bg: #141414;
+    --button-text: #ffffff;
+    --error: #c0392b;
+    --radius: 6px;
+}
+
+/* tmavy rezim - data-theme na <html> */
+[data-theme='dark'] {
+    --bg: #121212;
+    --surface-2: #1e1e1c;
+    --line: #2e2e2b;
+    --text: #ededea;
+    --text-muted: #9a9a95;
+    --button-bg: #ededea;
+    --button-text: #141414;
+    --error: #ff7b6b;
+}
+
+/* 2. zaklad */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+form {
+    margin: 0;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.small {
+    font-size: 14px;
+}
+
+.error {
+    color: var(--error);
+    font-size: 14px;
+}
+
+/* 3. layout */
+
+/* 960 px jako ve figme */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.header {
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 15px;
+}
+
+/* button v nav at vypada jako odkaz */
+.nav button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.nav a:hover,
+.nav button:hover {
+    color: var(--text-muted);
+}
+
+.nav-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--line);
+}
+
+/* uvod */
+.intro {
+    padding: 180px 0 120px;
+}
+
+.intro h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.intro p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+/* ostatni stranky */
+.page {
+    padding: 64px 0;
+}
+
+.page h1 {
+    margin-bottom: 24px;
+}
+
+.message,
+.back {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.back:hover {
+    color: var(--text);
+}
+
+/* 4. tabulka */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table td {
+    height: 60px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.table-tall td {
+    height: 70px;
+}
+
+.table td:first-child {
+    padding-left: 0;
+}
+
+.table td:last-child {
+    padding-right: 0;
+}
+
+.cell-label {
+    width: 170px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.cell-price {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cell-action {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* 5. souhrn */
+
+.summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 24px;
+}
+
+.summary-status {
+    flex: 1;
+    font-size: 14px;
+}
+
+.summary-total {
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.summary-error {
+    margin-top: 8px;
+    text-align: right;
+}
+
+.save-form {
+    display: flex;
+    gap: 8px;
+}
+
+.actions {
+    padding-top: 24px;
+}
+
+/* 6. tlacitka, odkazy */
+
+.button {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid var(--button-bg);
+    border-radius: var(--radius);
+    background: var(--button-bg);
+    color: var(--button-text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+.button-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.button-full {
+    width: 100%;
+}
+
+/* podtrzeny odkaz, i pro <button> */
+.link {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background: none;
+    border: none;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.link-strong {
+    font-weight: 700;
+}
+
+/* 7. formulare */
+
+.auth {
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 120px 0 64px;
+}
+
+.auth h1 {
+    margin-bottom: 16px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.input {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--text);
+}
+
+.auth .small {
+    margin-top: 8px;
+}
+
+/* 8. mobil */
+
+@media (max-width: 700px) {
+    .header-inner {
+        height: auto;
+        padding: 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-divider {
+        display: none;
+    }
+
+    .intro {
+        padding: 80px 0;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    .cell-label {
+        width: auto;
+    }
+
+    .summary,
+    .save-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .auth {
+        padding-top: 64px;
+    }
+}

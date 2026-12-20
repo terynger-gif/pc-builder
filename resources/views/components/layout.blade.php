@@ -1,36 +1,18 @@
-{{-- Společná kostra každé stránky: <head>, hlavička a místo pro obsah. --}}
+{{-- layout, obsah stranky jde do $slot --}}
 @props(['title' => 'PC Builder'])
 
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-theme="{{ session('theme', 'light') }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $title }}</title>
 
-        {{-- Nastaví režim ještě před vykreslením, aby stránka neblikla. --}}
-        <script>
-            document.documentElement.dataset.theme =
-                localStorage.getItem('theme') ??
-                (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        </script>
-
-        @fonts
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet">
+        <link href="{{ asset('css/style.css') }}" rel="stylesheet">
     </head>
     <body>
-        <header class="header">
-            <div class="container header-inner">
-                <a href="/" class="logo">PC Builder</a>
-
-                <nav class="nav">
-                    <a href="#">Sestavit</a>
-                    <a href="#">Moje sestavy</a>
-                    <a href="#">Přihlásit</a>
-                    <button type="button" data-theme-toggle>Režim</button>
-                </nav>
-            </div>
-        </header>
+        @include('bloky.hlavicka')
 
         <main class="container">
             {{ $slot }}
